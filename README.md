@@ -1,0 +1,74 @@
+# Nexus Store 🛒
+
+A full-stack, modern E-commerce platform built with React, Node.js, and Prisma.
+
+This project is structured as a **Monorepo**, containing both the frontend client and the backend API in a single repository for easy management and deployment.
+
+## 🌟 Features
+
+- **Robust Authentication**: Secure user registration and login using bcrypt hashing and JWT (JSON Web Tokens).
+- **Premium Frontend**: A custom, responsive UI built with pure React, featuring a sleek dark mode, glassmorphism, and smooth micro-animations.
+- **Product Catalog**: Browse the latest gear dynamically fetched from the database.
+- **Shopping Cart & Checkout**: Add items to your cart, track total prices, and seamlessly checkout with real-time inventory deduction.
+- **Strict Data Validation**: End-to-end data validation using Zod to ensure secure and correct data processing.
+
+## 🏗️ Architecture
+
+- **Frontend**: React, Vite, React Router, Vanilla CSS.
+- **Backend**: Node.js, Express, Prisma ORM, PostgreSQL (via Neon).
+
+---
+
+## 🚀 Getting Started Locally
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) installed on your machine.
+- A PostgreSQL database (or a free cloud database like [Neon](https://neon.tech/)).
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Saksham2597/Nexus-store.git
+cd Nexus-store
+```
+
+### 2. Backend Setup
+```bash
+cd backend
+npm install
+```
+- Create a `.env` file in the `backend/` directory based on your database configuration:
+  ```env
+  DATABASE_URL="postgresql://your_db_url_here"
+  JWT_SECRET="your_super_secret_key"
+  ```
+- Start the backend server:
+  ```bash
+  npm run dev
+  # or
+  npm start
+  ```
+The backend will run on `http://localhost:3000`.
+
+### 3. Frontend Setup
+Open a new terminal window:
+```bash
+cd frontend
+npm install
+```
+- Start the Vite development server:
+  ```bash
+  npm run dev
+  ```
+The frontend will run on `http://localhost:5173`.
+
+---
+
+## 🌍 Deployment
+
+This monorepo is optimized for deployment on free-tier cloud platforms.
+
+- **Backend (Render)**: Connect your repository to Render as a Web Service. Set the **Root Directory** to `backend`. Make sure to add your `.env` variables in the Render dashboard.
+- **Frontend (Vercel)**: Import the repository to Vercel. Set the **Root Directory** to `frontend`. Add an environment variable `VITE_API_URL` pointing to your deployed Render backend URL.
+
+---
+*Built with ❤️ using pure React and modern Node.js standards.*
