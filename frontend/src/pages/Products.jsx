@@ -1,0 +1,86 @@
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+
+export default function Products({ token }) {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [addingToCart, setAddingToCart] = useState(null);
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  const fetchProducts = async () => {
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const res = await axios.get(`${apiUrl}/products`);
+      setProducts(res.data);
+    } catch (err) {
+      setError('Failed to load products');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const addToCart = async (productId) => {
+    if (!token) return alert('Please login first');
+    setAddingToCart(productId);
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      await axios.post(
+        `${apiUrl}/cart`,
+        { productId, quantity: 1 },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      // Could show a toast notification here
+      alert('Added to cart!');
+    } catch (err) {
+      alert(err.response?.data?.error?.message || 'Failed to add to cart');
+    } finally {
+      setAddingToCart(null);
+    }
+  };
+
+  if (loading) return <div className="container" style={{ textAlign: 'center', marginTop: '4rem' }}>Loading products...</div>;
+  if (error) return <div className="container text-secondary">{error}</div>;
+
+  return (
+    <div className="container animate-fade-in">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+        <h2>Latest Gear</h2>
+      </div>
+      
+      {products.length === 0 ? (
+        <p className="text-secondary">No products available at the moment.</p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4" style={{ display: 'grid', gap: '2rem', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
+          {products.map(product => (
+            <div key={product.id} className="glass-panel" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', transition: 'transform 0.2s', ':hover': { transform: 'translateY(-5px)' } }}>
+              <div style={{ height: '150px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px', marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ fontSize: '3rem', opacity: 0.5 }}>🛍️</span>
+              </div>
+              <h3 style={{ fontSize: '1.125rem' }}>{product.name}</h3>
+              <p className="text-secondary" style={{ flexGrow: 1, fontSize: '0.875rem', marginBottom: '1rem' }}>
+                {product.description || 'No description available'}
+              </p>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
+                <span style={{ fontSize: '1.25rem', fontWeight: '600', color: 'var(--accent-color)' }}>
+                  ${Number(product.price).toFixed(2)}
+                </span>
+                <button 
+                  className="btn btn-primary" 
+                  style={{ padding: '0.5rem 1rem', fontSize: '0.875rem' }}
+                  onClick={() => addToCart(product.id)}
+                  disabled={addingToCart === product.id}
+                >
+                  {addingToCart === product.id ? 'Adding...' : 'Add'}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

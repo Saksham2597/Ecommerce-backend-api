@@ -1,6 +1,7 @@
 const express = require('express');
 const { PrismaClient } = require('@prisma/client');
-const { authenticate, authorizeAdmin } = require('./middleware');
+const { authenticate, authorizeAdmin } = require('../middleware/middleware');
+const { validateResource, productSchema } = require('../middleware/validation');
 
 const router = express.Router();
 const prisma = new PrismaClient();
@@ -16,7 +17,7 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-router.post('/', authenticate, authorizeAdmin, async (req, res, next) => {
+router.post('/', authenticate, authorizeAdmin, validateResource(productSchema), async (req, res, next) => {
   try {
     const { name, description, price, inventoryQty } = req.body;
 

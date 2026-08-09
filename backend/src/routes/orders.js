@@ -1,6 +1,6 @@
 const express = require('express');
 const { PrismaClient } = require('@prisma/client');
-const { authenticate } = require('./middleware');
+const { authenticate } = require('../middleware/middleware');
 
 const router = express.Router();
 const prisma = new PrismaClient();
@@ -15,7 +15,9 @@ router.post('/checkout', authenticate, async (req, res, next) => {
     });
 
     if (!cart || cart.items.length === 0) {
-      return res.status(400).json({ error: 'Cart is empty' });
+      const err = new Error('Cart is empty');
+      err.status = 400;
+      throw err;
     }
 
     const order = await prisma.$transaction(async (tx) => {
@@ -28,7 +30,9 @@ router.post('/checkout', authenticate, async (req, res, next) => {
         });
 
         if (product.inventoryQty < item.quantity) {
-          throw new Error(`Insufficient stock for ${product.name}`);
+          const err = new Error(`Insufficient stock for ${product.name}`);
+          err.status = 400;
+          throw err;
         }
 
         await tx.product.update({
@@ -60,7 +64,7 @@ router.post('/checkout', authenticate, async (req, res, next) => {
 
     res.status(201).json(order);
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    next(error);
   }
 });
 
