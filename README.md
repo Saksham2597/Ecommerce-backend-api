@@ -4,12 +4,13 @@ A full-stack, modern E-commerce platform built with React, Node.js, and Prisma.
 
 This project is structured as a **Monorepo**, containing both the frontend client and the backend API in a single repository for easy management and deployment.
 
-## 🌟 Features
+## 🌟 Features & Technical Highlights
 
-- **Robust Authentication**: Secure user registration and login using bcrypt hashing and JWT (JSON Web Tokens).
-- **Premium Frontend**: A custom, responsive UI built with pure React, featuring a sleek dark mode, glassmorphism, and smooth micro-animations.
-- **Product Catalog**: Browse the latest gear dynamically fetched from the database.
-- **Shopping Cart & Checkout**: Add items to your cart, track total prices, and seamlessly checkout with real-time inventory deduction.
+- **RESTful API & Database Architecture**: Built a robust backend API using Node.js and Express, integrating a PostgreSQL database hosted on Neon for scalable, relational data storage.
+- **ACID-Compliant Checkout Engine**: Engineered a secure checkout utilizing Prisma's `$transaction` API to bundle inventory validation, stock deduction, order generation, and cart clearing into atomic operations, ensuring strict data integrity.
+- **Robust Authentication**: Implemented JWT-based authentication with bcrypt password hashing for secure user authentication.
+- **Role-Based Access Control (RBAC)**: Developed custom middleware to enforce strict authorization for sensitive catalog-management endpoints.
+- **Premium Frontend SPA**: A custom, responsive UI built with React & Vite, featuring a sleek dark mode, glassmorphism, and smooth micro-animations.
 - **Strict Data Validation**: End-to-end data validation using Zod to ensure secure and correct data processing.
 
 ## 🏗️ Architecture
