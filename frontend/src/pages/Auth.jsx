@@ -29,7 +29,14 @@ export default function Auth({ setToken }) {
       if (err.response?.data?.details) {
         setError(err.response.data.details[0].message);
       } else {
-        setError(err.response?.data?.error || 'An error occurred');
+        const errorData = err.response?.data?.error;
+        if (typeof errorData === 'string') {
+          setError(errorData);
+        } else if (errorData && typeof errorData === 'object' && errorData.message) {
+          setError(errorData.message);
+        } else {
+          setError(err.message || 'An error occurred');
+        }
       }
     }
   };
