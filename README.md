@@ -1,8 +1,8 @@
 # Nexus Store 🛒
 
-A full-stack, modern E-commerce platform built with React, Node.js, and Prisma.
+A premium full-stack, modern E-commerce platform built with React, Node.js, and Prisma.
 
-This project is structured as a **Monorepo**, containing both the frontend client and the backend API in a single repository for easy management and deployment.
+This project is structured as a **Monorepo**, where the frontend client is bundled and served directly by the backend API in a single production deployment for easy management.
 
 ## 🌟 Features & Technical Highlights
 
@@ -10,12 +10,12 @@ This project is structured as a **Monorepo**, containing both the frontend clien
 - **ACID-Compliant Checkout Engine**: Engineered a secure checkout utilizing Prisma's `$transaction` API to bundle inventory validation, stock deduction, order generation, and cart clearing into atomic operations, ensuring strict data integrity.
 - **Robust Authentication**: Implemented JWT-based authentication with bcrypt password hashing for secure user authentication.
 - **Role-Based Access Control (RBAC)**: Developed custom middleware to enforce strict authorization for sensitive catalog-management endpoints.
-- **Premium Frontend SPA**: A custom, responsive UI built with React & Vite, featuring a sleek dark mode, glassmorphism, and smooth micro-animations.
+- **Premium Frontend SPA**: A custom, responsive UI built with React & Vite, featuring a sleek dark mode, glassmorphism, and smooth micro-animations. Served statically via Express.
 - **Strict Data Validation**: End-to-end data validation using Zod to ensure secure and correct data processing.
 
 ## 🏗️ Architecture
 
-- **Frontend**: React, Vite, React Router, Vanilla CSS.
+- **Frontend**: React, Vite, React Router, Vanilla CSS (Premium Glassmorphism Design).
 - **Backend**: Node.js, Express, Prisma ORM, PostgreSQL (via Neon).
 
 ---

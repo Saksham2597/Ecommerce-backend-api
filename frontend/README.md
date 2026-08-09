@@ -1,6 +1,6 @@
-# React + Vite
+# Nexus Store Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This is the premium React + Vite frontend for Nexus Store, using a glassmorphism and dark mode design.
 
 Currently, two official plugins are available:
 

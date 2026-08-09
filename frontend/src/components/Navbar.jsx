@@ -10,7 +10,7 @@ export default function Navbar({ token, setToken }) {
   };
 
   return (
-    <nav className="navbar glass-panel" style={{ borderRadius: 0, borderTop: 'none', borderLeft: 'none', borderRight: 'none' }}>
+    <nav className="navbar glass-panel" style={{ borderRadius: 0, borderTop: 'none', borderLeft: 'none', borderRight: 'none', background: 'rgba(15, 23, 42, 0.8)', backdropFilter: 'blur(20px)', position: 'sticky', top: 0, zIndex: 100 }}>
       <Link to="/" className="navbar-brand text-gradient">
         Nexus Store
       </Link>

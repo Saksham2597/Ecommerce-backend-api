@@ -47,6 +47,10 @@ export default function Products({ token }) {
 
   return (
     <div className="container animate-fade-in">
+      <div className="glass-panel" style={{ padding: '4rem 2rem', textAlign: 'center', marginBottom: '3rem', background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.7) 100%)', borderRadius: 'var(--border-radius)', border: '1px solid var(--surface-border)' }}>
+        <h1 className="text-gradient" style={{ fontSize: '3.5rem', marginBottom: '1rem' }}>Welcome to Nexus Store</h1>
+        <p className="text-secondary" style={{ fontSize: '1.25rem', maxWidth: '600px', margin: '0 auto' }}>Discover our premium collection of curated gear and accessories.</p>
+      </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <h2>Latest Gear</h2>
       </div>

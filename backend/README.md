@@ -1,4 +1,4 @@
-# E-Commerce Backend API
+# Nexus Store Backend API
 
 A Node.js and Express backend designed for an e-commerce platform. It provides secure user authentication, role-based access control, and transactional checkout logic.
 

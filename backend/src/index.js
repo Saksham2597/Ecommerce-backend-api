@@ -39,6 +39,15 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ error: errorResponse });
 });
 
+// Serve static frontend files
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../public')));
+
+// Catch-all route for frontend client-side routing
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/index.html'));
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
