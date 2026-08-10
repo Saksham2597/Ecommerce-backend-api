@@ -7,9 +7,22 @@ export default function Products({ token }) {
   const [error, setError] = useState(null);
   const [addingToCart, setAddingToCart] = useState(null);
 
+  const [isWakingUp, setIsWakingUp] = useState(false);
+
   useEffect(() => {
     fetchProducts();
   }, []);
+
+  useEffect(() => {
+    let timer;
+    if (loading) {
+      // If still loading after 2.5 seconds, assume Render cold start
+      timer = setTimeout(() => setIsWakingUp(true), 2500);
+    } else {
+      setIsWakingUp(false);
+    }
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   const fetchProducts = async () => {
     try {
@@ -42,7 +55,24 @@ export default function Products({ token }) {
     }
   };
 
-  if (loading) return <div className="container" style={{ textAlign: 'center', marginTop: '4rem' }}>Loading products...</div>;
+  if (loading) {
+    return (
+      <div className="container" style={{ display: 'flex', justifyContent: 'center', marginTop: '4rem' }}>
+        <div className="glass-panel animate-fade-in" style={{ padding: '3rem 2rem', textAlign: 'center', maxWidth: '400px', width: '100%' }}>
+          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⏳</div>
+          <h3 style={{ marginBottom: '1rem' }}>Loading Products...</h3>
+          {isWakingUp && (
+            <div className="animate-fade-in" style={{ padding: '1rem', background: 'rgba(59, 130, 246, 0.1)', borderRadius: 'var(--border-radius)', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+              <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+                <strong>Server is waking up!</strong> 🚀<br/>
+                Since this is a free deployment, it might take ~30-50 seconds to start. Hang tight!
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
   if (error) return <div className="container text-secondary">{error}</div>;
 
   return (
